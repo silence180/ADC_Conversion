@@ -1,0 +1,32 @@
+# Zephyr build outputs
+build/
+build_*/
+twister-out/
+
+# CMake-generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Build and terminal logs
+*.log
+build_output.txt
+
+# Coverage outputs
+coverage/
+*.gcda
+*.gcno
+*.gcov
+*.info
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db

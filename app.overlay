@@ -1,0 +1,27 @@
+/ {
+    zephyr,user {
+        io-channels = <&adc1 1>;
+    };
+};
+
+&adc1 {
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    channel@1 {
+        reg = <1>;
+        zephyr,gain = "ADC_GAIN_1";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time =
+            <ADC_ACQ_TIME_DEFAULT>;
+        zephyr,resolution = <12>;
+    };
+};
+
+/*
+ * PA5 is shared by SPI1_SCK and TIM2_CH1 on this board.
+ * Disable SPI1 so that PA5 remains under PWM control.
+ */
+&spi1 {
+    status = "disabled";
+};
